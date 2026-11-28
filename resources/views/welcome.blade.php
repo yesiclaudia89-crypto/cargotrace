@@ -259,10 +259,16 @@
                         <!-- Direct Open Button -->
                         <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
                             <span class="text-xs text-slate-500">Detail rute pelayaran lengkap</span>
-                            <a id="hero-detail-link" href="{{ route('shipments.public-track', 'CT-2026-001') }}" class="font-extrabold text-xs text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
-                                <span>Buka Pelacakan Penuh</span>
-                                <span>➔</span>
-                            </a>
+                            <div class="flex items-center gap-2">
+                                <a id="hero-print-link" href="/track/CT-2026-001/print" target="_blank" class="px-2.5 py-1 bg-slate-900 hover:bg-slate-800 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm">
+                                    <span>🖨️</span>
+                                    <span>Cetak Resi</span>
+                                </a>
+                                <a id="hero-detail-link" href="{{ route('shipments.public-track', 'CT-2026-001') }}" class="font-extrabold text-xs text-blue-600 hover:text-blue-800 hover:underline flex items-center gap-1">
+                                    <span>Buka Pelacakan Penuh</span>
+                                    <span>➔</span>
+                                </a>
+                            </div>
                         </div>
 
                     </div>
@@ -730,6 +736,7 @@
             document.getElementById('hero-delay-text').className = 'font-extrabold ' + data.delayClass;
             document.getElementById('hero-progress-bar').style.width = data.progress;
             document.getElementById('hero-detail-link').href = '/track/' + data.number;
+            document.getElementById('hero-print-link').href = '/track/' + data.number + '/print';
 
             // Update Active Chip Styling
             for (let i = 0; i < 3; i++) {
