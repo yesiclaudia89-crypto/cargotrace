@@ -6,11 +6,11 @@
                     <span>CargoTrace Visibility Dashboard</span>
                     <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 border border-blue-200 flex items-center gap-1">
                         <span>🌍</span>
-                        <span>3D Earth Globe Engine v3.0</span>
+                        <span>Sistem Monitoring Samudra v3.0</span>
                     </span>
                 </h2>
                 <p class="text-sm text-slate-500 mt-1">
-                    Pemantauan kargo antariksa 3D Globe, radar AIS satelit real-time, dan deteksi deviasi jalur maritim.
+                    Pemantauan kargo samudra, radar AIS satelit real-time, dan deteksi deviasi jalur maritim.
                 </p>
             </div>
             <div class="flex items-center gap-3">
@@ -164,24 +164,24 @@
                                     <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-500"></span>
                                 </span>
                                 <h3 class="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-2">
-                                    <span>🌍 3D Interactive Earth Globe & Maritime Radar</span>
+                                    <span>🌍 Sistem Radar Samudra & Navigasi Kargo</span>
                                 </h3>
                                 <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
-                                    Orbital View
+                                    LIVE RADAR
                                 </span>
                             </div>
                             <p class="text-xs text-slate-300 mt-1">
-                                Rotasi bola dunia 3D interaktif Three.js, visualisasi lintasan busur samudra (Great Circle), dan pelacakan armada kapal kontainer.
+                                Pemantauan interaktif lintasan samudra (Great Circle), radar posisi kapal, dan pelacakan armada kontainer maritim.
                             </p>
                         </div>
 
-                        <!-- DISPLAY MODE SWITCHER: 3D GLOBE vs PETA TAKTIS LEAFLET -->
+                        <!-- DISPLAY MODE SWITCHER: BOLA SAMUDRA vs PETA TAKTIS LEAFLET -->
                         <div class="flex flex-wrap items-center gap-2">
-                            <!-- Switch Tab: 3D Globe vs Leaflet Map -->
+                            <!-- Switch Tab: Globe vs Leaflet Map -->
                             <div class="inline-flex rounded-2xl bg-slate-800/90 p-1 border border-slate-700 text-xs">
                                 <button type="button" onclick="switchVisualMode('globe')" id="tabBtnGlobe" class="px-3.5 py-1.5 rounded-xl font-extrabold transition bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md flex items-center gap-1.5">
                                     <span>🌍</span>
-                                    <span>3D Globe Bumi</span>
+                                    <span>Bola Dunia Samudra</span>
                                 </button>
                                 <button type="button" onclick="switchVisualMode('map')" id="tabBtnMap" class="px-3.5 py-1.5 rounded-xl font-bold transition text-slate-300 hover:text-white flex items-center gap-1.5">
                                     <span>🗺️</span>
@@ -231,7 +231,7 @@
                                 type="text" 
                                 id="fleetSearchInput" 
                                 oninput="handleFleetSearch(this.value)" 
-                                placeholder="🔍 Cari kargo mudah di 3D Globe: Ketik No. Resi (CT-...), Kapal, Pelabuhan, atau Kargo..." 
+                                placeholder="🔍 Cari kargo mudah: Ketik No. Resi (CT-...), Kapal, Pelabuhan, atau Kargo..." 
                                 class="w-full pl-11 pr-24 py-3 bg-slate-900/90 hover:bg-slate-900 focus:bg-slate-950 border border-slate-700/80 focus:border-cyan-500 rounded-2xl text-white placeholder-slate-400 text-xs sm:text-sm font-medium shadow-inner transition focus:outline-none focus:ring-2 focus:ring-cyan-500/40"
                             >
                             <button 
@@ -292,12 +292,12 @@
                         </div>
                     </div>
 
-                    <!-- 3D TACTICAL HUD OVERLAY (Real-time telemetry) -->
+                    <!-- TACTICAL HUD OVERLAY (Real-time telemetry) -->
                     <div class="hidden sm:block absolute top-6 right-6 z-10 bg-slate-900/90 backdrop-blur-md px-4 py-3 rounded-2xl border border-slate-700/80 shadow-2xl text-[11px] text-slate-200 font-mono space-y-1.5 pointer-events-none">
                         <div class="flex items-center justify-between gap-4 border-b border-slate-700/80 pb-1 text-slate-400 font-sans font-bold text-xs">
                             <span class="flex items-center gap-1.5 text-cyan-400">
                                 <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
-                                TELEMETRI 3D GLOBE
+                                TELEMETRI SAMUDRA
                             </span>
                             <span id="hudVesselName" class="text-white">MV Samudera Perkasa</span>
                         </div>
@@ -318,8 +318,8 @@
                     <!-- MAP BOTTOM LEGEND -->
                     <div class="absolute bottom-6 left-6 z-10 bg-slate-900/90 backdrop-blur-md px-4 py-2.5 rounded-2xl border border-slate-700/80 shadow-xl text-[11px] space-y-1 text-slate-300">
                         <div class="font-bold text-white text-xs border-b border-slate-700/70 pb-1 mb-1 flex items-center justify-between gap-3">
-                            <span>Legenda 3D Globe:</span>
-                            <span class="text-[10px] text-cyan-400 font-mono">Three.js Engine</span>
+                            <span>Legenda Peta Samudra:</span>
+                            <span class="text-[10px] text-cyan-400 font-mono">Live AIS</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="text-base">🚢</span>
@@ -335,7 +335,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="inline-block w-4 h-0.5 bg-cyan-400"></span>
-                            <span>Busur Lintasan Samudra 3D (Great Circle)</span>
+                            <span>Busur Lintasan Samudra (Great Circle)</span>
                         </div>
                     </div>
                 </div>
@@ -446,8 +446,8 @@
                                     <!-- Action Button -->
                                     <td class="px-6 py-4 text-right">
                                         <a href="{{ route('shipments.show', $shipment) }}" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-sm transition">
-                                            <span>Lihat Peta 3D</span>
-                                            <span>🗺️</span>
+                                            <span>Pantau Rute</span>
+                                            <span>➔</span>
                                         </a>
                                     </td>
                                 </tr>
