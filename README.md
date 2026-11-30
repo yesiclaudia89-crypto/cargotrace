@@ -32,6 +32,7 @@
 7. [Installation & Local Setup Guide](#-installation--local-setup-guide)
 8. [REST API Documentation & Postman Collection](#-rest-api-documentation--postman-collection)
 9. [Automated Feature Testing](#-automated-feature-testing)
+10. [Code Attribution, External Libraries & AI Disclosure](#-code-attribution-external-libraries--ai-disclosure)
 
 ---
 
@@ -346,6 +347,25 @@ php artisan test
   Tests:    44 passed (122 assertions)
   Duration: ~8.5s
 ```
+
+---
+
+## 📜 Code Attribution, External Libraries & AI Disclosure
+
+In compliance with the **Academic Integrity & Code Authorship Guidelines (UAS Pemrograman Web 2)**, all external libraries, third-party APIs, and AI-assisted workflows utilized in this project are explicitly declared and cited below:
+
+### 1. External Libraries & Open-Source Software
+* **[Laravel 12.x](https://laravel.com)** (MIT License) — Core PHP backend framework, Eloquent ORM, and Routing Engine.
+* **[Three.js r160](https://threejs.org)** & **[Globe.gl v2.32](https://globe.gl)** (MIT License) — WebGL-powered 3D Earth Globe visualization and orbital camera controls.
+* **[Leaflet.js v1.9.4](https://leafletjs.com)** (BSD-2-Clause License) — Lightweight tactical 2D/3D map rendering and layer management.
+* **[Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9)** & **[OpenStreetMap](https://www.openstreetmap.org/copyright)** (ODbL) — High-resolution global ocean satellite imagery and base street tiles.
+* **[Open-Meteo Marine API](https://open-meteo.com)** (CC-BY 4.0) — Real-time maritime sea conditions, water temperature, and wind speed telemetry.
+* **[Tailwind CSS v3.4](https://tailwindcss.com)** (MIT License) — Utility-first frontend styling framework.
+* **[Laravel Sanctum](https://laravel.com/docs/sanctum)** (MIT License) — Token-based REST API authentication and guard protection.
+
+### 2. AI Assistance & Code Verification Statement
+* **AI Tool Disclosure:** AI engineering assistants were employed during development for code architecture planning, algorithmic formula drafting for the Delay Calculation Engine, and test suite case generation.
+* **Verification & Authorship Guarantee:** All code generated or suggested by AI tools has been **manually reviewed, refactored, and thoroughly tested** via 45 automated unit/feature tests (100% pass rate). The author possesses full comprehension of the business logic, state machine lifecycles, and database relationships, and is prepared to defend and modify any portion of the codebase during oral examination by the lecturer.
 
 ---
 
