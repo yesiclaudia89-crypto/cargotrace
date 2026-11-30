@@ -223,11 +223,11 @@
                         </div>
 
                         <!-- LEAFLET MINI-MAP CONTAINER (Hidden by default) -->
-                        <div id="hero-map-wrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 shadow-inner">
+                        <div id="hero-map-wrap" class="hidden relative rounded-2xl overflow-hidden border border-slate-200 shadow-inner bg-slate-100">
                             <div id="hero-map" style="height: 290px; width: 100%;"></div>
-                            <div class="absolute top-2 right-2 z-[400] bg-white/90 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-700 shadow-sm flex items-center gap-1.5">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                                <span>Esri Satellite 3D</span>
+                            <div class="absolute top-2 right-2 z-[400] bg-white/95 backdrop-blur-md px-2.5 py-1 rounded-lg border border-slate-200 text-[10px] font-bold text-slate-700 shadow-sm flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>Peta Vektor 2D Live</span>
                             </div>
                         </div>
 
@@ -623,12 +623,13 @@
         let heroMap, routePolyline, vesselMarker, originMarker, destMarker;
         let heroGlobe = null;
         let currentHeroMode = 'globe';
+        let activeShipmentIndex = 0;
 
         document.addEventListener('DOMContentLoaded', function() {
             // 1. Initialize Hero 3D Globe
             initHeroGlobe();
 
-            // 2. Leaflet initialization
+            // 2. Leaflet initialization (OpenStreetMap Vector 2D)
             heroMap = L.map('hero-map', {
                 zoomSnap: 0.25,
                 zoomDelta: 0.5,
@@ -636,10 +637,10 @@
                 attributionControl: false
             }).setView([-3.20, 107.50], 5);
 
-            // 3D Satellite Layer (Esri World Imagery)
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+            // Vector 2D Tile Layer (OpenStreetMap)
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 18,
-                attribution: '&copy; Esri &mdash; High-Res 3D Satellite Ocean'
+                attribution: '&copy; OpenStreetMap contributors'
             }).addTo(heroMap);
 
             // Select initial shipment CT-2026-001
@@ -715,11 +716,19 @@
                 mMap.classList.remove('hidden');
                 bM.className = 'px-2.5 py-1 rounded-lg font-extrabold text-[11px] transition bg-blue-600 text-white shadow-sm flex items-center gap-1';
                 bG.className = 'px-2.5 py-1 rounded-lg font-bold text-[11px] transition text-slate-600 hover:text-slate-900 flex items-center gap-1';
-                setTimeout(() => { if (heroMap) heroMap.invalidateSize(); }, 200);
+                
+                // Fix: refresh map size and re-render route coordinates when container becomes visible
+                setTimeout(() => {
+                    if (heroMap) {
+                        heroMap.invalidateSize();
+                        renderShipmentOnMap(activeShipmentIndex);
+                    }
+                }, 100);
             }
         };
 
         function renderShipmentOnMap(index) {
+            activeShipmentIndex = index;
             const data = sampleShipments[index];
 
             // Update Text Elements
@@ -760,7 +769,7 @@
             // Destination Marker
             destMarker = L.marker(data.destCoords).addTo(heroMap).bindPopup('<b>Pelabuhan Tujuan:</b><br>' + data.dest);
 
-            // Custom 3D Vessel Icon with Radar Ring
+            // Custom 2D/3D Vessel Icon with Radar Ring
             const vesselIcon = L.divIcon({
                 html: `
                     <div class="relative" style="transform: translate(-14px, -14px);">
@@ -776,14 +785,18 @@
             // Route Polyline with Animated Sea Lane Glow
             const routePoints = [data.originCoords, data.vesselCoords, data.destCoords];
             routePolyline = L.polyline(routePoints, {
-                color: '#fbbf24',
+                color: '#d97706',
                 weight: 4,
                 dashArray: '6, 8',
                 opacity: 0.95
             }).addTo(heroMap);
 
-            // Fit bounds smoothly on Leaflet
-            heroMap.fitBounds(routePolyline.getBounds(), { padding: [40, 40] });
+            // Fit bounds smoothly on Leaflet only if map container is currently visible
+            const mapWrap = document.getElementById('hero-map-wrap');
+            if (mapWrap && !mapWrap.classList.contains('hidden') && mapWrap.offsetWidth > 0) {
+                heroMap.invalidateSize();
+                heroMap.fitBounds(routePolyline.getBounds(), { padding: [35, 35], maxZoom: 7 });
+            }
 
             // Fly 3D Globe camera smoothly to the active vessel coords
             if (heroGlobe) {
