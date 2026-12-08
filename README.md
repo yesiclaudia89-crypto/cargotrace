@@ -24,15 +24,16 @@
 
 ## 📌 Table of Contents
 1. [Project Overview & Key Objectives](#-project-overview--key-objectives)
-2. [Key Architecture & Features](#-key-architecture--features)
-3. [Database Entity Relationship Diagram (ERD)](#-database-entity-relationship-diagram-erd)
-4. [User Roles & Permissions Matrix](#-user-roles--permissions-matrix)
-5. [Demo Accounts & Credentials](#-demo-accounts--credentials)
-6. [Printable Maritime Waybill (Bill of Lading)](#-printable-maritime-waybill-bill-of-lading)
-7. [Installation & Local Setup Guide](#-installation--local-setup-guide)
-8. [REST API Documentation & Postman Collection](#-rest-api-documentation--postman-collection)
-9. [Automated Feature Testing](#-automated-feature-testing)
-10. [Code Attribution, External Libraries & AI Disclosure](#-code-attribution-external-libraries--ai-disclosure)
+2. [System Architecture](#-system-architecture)
+3. [Key Architecture & Features](#-key-architecture--features)
+4. [Database Entity Relationship Diagram (ERD)](#-database-entity-relationship-diagram-erd)
+5. [User Roles & Permissions Matrix](#-user-roles--permissions-matrix)
+6. [Demo Accounts & Credentials](#-demo-accounts--credentials)
+7. [Printable Maritime Waybill (Bill of Lading)](#-printable-maritime-waybill-bill-of-lading)
+8. [Installation & Local Setup Guide](#-installation--local-setup-guide)
+9. [REST API Documentation & Postman Collection](#-rest-api-documentation--postman-collection)
+10. [Automated Feature Testing](#-automated-feature-testing)
+11. [Code Attribution, External Libraries & AI Disclosure](#-code-attribution-external-libraries--ai-disclosure)
 
 ---
 
@@ -45,6 +46,22 @@ International container shipping represents over 80% of global trade volume. How
 * **Unclear Freight Settlement:** Delays in freight fee clearance block container handovers.
 
 **CargoTrace** addresses these requirements through a robust, full-stack Laravel 12 application with deterministic state machines, automated mathematical delay metrics, external HTTP API telemetry, WebGL Three.js 3D globes, and interactive satellite map rendering.
+
+---
+
+## 🏗️ System Architecture
+
+CargoTrace follows a layered **Laravel MVC + Service Layer** architecture separating HTTP transport, authorization middleware, business rules, and external API integrations:
+
+```mermaid
+flowchart LR
+    Client["Browser / Postman Client"] --> Routes["Routes & Middleware (web, api, auth, role)"]
+    Routes --> Controllers["Web & API Controllers"]
+    Controllers --> Services["Service Layer (Weather, Delay Engine, State Machine)"]
+    Services --> Models["Eloquent ORM Models"]
+    Models --> DB[("SQLite / MySQL Database")]
+    Services --> OpenMeteo["Open-Meteo Weather API"]
+```
 
 ---
 
@@ -262,9 +279,9 @@ Open your browser at `http://127.0.0.1:8000`.
 
 ## 📡 REST API Documentation & Postman Collection
 
-All protected endpoints require an `Authorization: Bearer <token>` header issued by Laravel Sanctum.
+All protected endpoints require an `Authorization: Bearer <token>` header issued by Laravel Sanctum. A ready-to-import collection is included at [`cargotrace_postman_collection.json`](./cargotrace_postman_collection.json).
 
-### 1. Authentication (`POST /api/v1/login`)
+### 1. Authentication (`POST /api/login`)
 * **Headers:** `Accept: application/json`, `Content-Type: application/json`
 * **Request Body:**
 ```json
@@ -276,26 +293,38 @@ All protected endpoints require an `Authorization: Bearer <token>` header issued
 * **Response (`200 OK`):**
 ```json
 {
-  "message": "Login successful.",
-  "access_token": "1|raND0mToK3nStR1ng...",
-  "token_type": "Bearer",
-  "user": {
-    "id": 3,
-    "name": "PT Sumber Kargo Mandiri",
-    "role": "customer"
+  "success": true,
+  "message": "Login berhasil. Token otentikasi telah dibuat.",
+  "data": {
+    "token_type": "Bearer",
+    "access_token": "1|raND0mToK3nStR1ng...",
+    "user": {
+      "id": 3,
+      "name": "PT Sumber Kargo Mandiri",
+      "email": "customer@cargotrace.test",
+      "role": "customer"
+    }
   }
 }
 ```
 
-### 2. Public Tracking (`GET /api/v1/track/{shipment_number}`)
-* **Example:** `GET /api/v1/track/CT-2026-001`
-* **Response:** Returns JSON representation including cargo specs, current voyage leg, delay metrics, latest GPS coordinates, live Open-Meteo weather telemetry, and milestone timeline.
+### 2. Core Endpoints Reference (`routes/api.php`)
 
-### 3. Authenticated Profile (`GET /api/v1/me`)
-* **Headers:** `Authorization: Bearer <token>`
-
-### 4. Logout (`POST /api/v1/logout`)
-* **Headers:** `Authorization: Bearer <token>`
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `POST` | `/api/login` | Public | Authenticate user & issue Sanctum Bearer token |
+| `GET` | `/api/carriers` | Public | List active maritime & logistics carriers |
+| `GET` | `/api/locations` | Public | List ports/hubs with GPS coordinates |
+| `GET` | `/api/user` | Auth (`Bearer`) | Retrieve authenticated user profile & role |
+| `POST` | `/api/logout` | Auth (`Bearer`) | Revoke active Sanctum Bearer token |
+| `GET` | `/api/shipments` | Auth (`Bearer`) | Paginated shipments (scoped to own for Customer) |
+| `GET` | `/api/shipments/{id}` | Auth (`Bearer`) | Shipment detail, delay metrics & live Open-Meteo weather |
+| `POST` | `/api/shipments` | Admin / Operator | Create new shipment booking (`403` for Customer) |
+| `PUT` | `/api/shipments/{id}` | Admin / Operator | Update cargo details (`403` for Customer) |
+| `GET` | `/api/shipments/{id}/tracking` | Auth (`Bearer`) | Chronological tracking timeline events |
+| `POST` | `/api/shipments/{id}/tracking` | Admin / Operator | Append GPS tracking event & validate State Machine |
+| `GET` | `/api/shipments/{id}/exceptions` | Auth (`Bearer`) | Operational exception history |
+| `POST` | `/api/shipments/{id}/exceptions` | Admin / Operator | Log operational exception & recalculate ETA |
 
 ---
 
