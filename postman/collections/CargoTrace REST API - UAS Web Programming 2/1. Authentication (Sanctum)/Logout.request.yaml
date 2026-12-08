@@ -1,0 +1,8 @@
+$kind: http-request
+description: Mencabut (revoke) token otentikasi Sanctum saat ini.
+url: "{{baseUrl}}/logout"
+method: POST
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 5000

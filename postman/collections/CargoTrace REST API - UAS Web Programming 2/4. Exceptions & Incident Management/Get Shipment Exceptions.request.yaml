@@ -1,0 +1,8 @@
+$kind: http-request
+description: Mendapatkan riwayat kendala operasional yang pernah dicatat pada kargo ini.
+url: "{{baseUrl}}/shipments/1/exceptions"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 1000

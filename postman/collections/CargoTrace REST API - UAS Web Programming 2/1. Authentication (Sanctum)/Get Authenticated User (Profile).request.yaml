@@ -1,0 +1,8 @@
+$kind: http-request
+description: Memeriksa profil user yang sedang login beserta role aktifnya.
+url: "{{baseUrl}}/user"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 4000

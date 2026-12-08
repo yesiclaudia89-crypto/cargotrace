@@ -1,0 +1,24 @@
+$kind: http-request
+name: Create Shipment (Admin/Operator Only)
+description: Membuat booking pengiriman kargo baru. Nomor resi unik CT-YYYYMM-XXX akan di-generate otomatis.
+url: "{{baseUrl}}/shipments"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "user_id": 3,
+      "carrier_id": 1,
+      "origin_id": 1,
+      "destination_id": 2,
+      "cargo_type": "Container 40ft (Elektronik & Sparepart)",
+      "total_weight": 18500,
+      "freight_cost": 25000000,
+      "expected_departure": "2026-11-20 08:00:00",
+      "expected_arrival": "2026-11-23 18:00:00"
+    }
+order: 4000

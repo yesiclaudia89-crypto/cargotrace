@@ -1,0 +1,16 @@
+$kind: http-request
+description: Memperbarui rincian muatan kargo (Khusus Admin dan Operator).
+url: "{{baseUrl}}/shipments/1"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "cargo_type": "Container 40ft (High Value Electronics)",
+      "total_weight": 19200
+    }
+order: 5000

@@ -1,0 +1,19 @@
+$kind: http-request
+name: Log New Exception (Admin/Operator Only)
+description: Mencatat kendala operasional. Secara otomatis menambahkan estimasi keterlambatan ke ETA kargo.
+url: "{{baseUrl}}/shipments/1/exceptions"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "exception_type": "WEATHER_DELAY",
+      "description": "Gelombang tinggi 3.5 meter dan angin kencang di Selat Karimata. Kapal menurunkan kecepatan sesuai SOP keselamatan pelayaran.",
+      "delay_impact_hours": 4,
+      "location_id": 1
+    }
+order: 2000

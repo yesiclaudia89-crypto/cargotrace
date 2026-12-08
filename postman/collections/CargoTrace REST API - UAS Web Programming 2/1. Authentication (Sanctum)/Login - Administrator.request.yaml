@@ -1,0 +1,30 @@
+$kind: http-request
+description: Login sebagai Administrator untuk mendapatkan Sanctum Bearer Token dengan hak akses penuh.
+url: "{{baseUrl}}/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "admin@cargotrace.test",
+      "password": "password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.success && jsonData.data && jsonData.data.access_token) {
+          pm.collectionVariables.set('token', jsonData.data.access_token);
+          console.log('Sanctum Token Admin tersimpan otomatis!');
+      }
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test('Token is present', function () {
+          pm.expect(jsonData.data.access_token).to.be.a('string');
+      });
+    language: text/javascript
+order: 1000

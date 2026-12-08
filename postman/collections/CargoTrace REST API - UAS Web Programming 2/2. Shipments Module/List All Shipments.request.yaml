@@ -1,0 +1,8 @@
+$kind: http-request
+description: "Mendapatkan daftar kargo dengan paginasi (Otomatis difilter sesuai role: Customer hanya melihat kargo miliknya)."
+url: "{{baseUrl}}/shipments"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 1000

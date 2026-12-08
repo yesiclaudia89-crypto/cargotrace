@@ -1,0 +1,23 @@
+$kind: http-request
+name: Add Tracking Event (Admin/Operator Only)
+description: Operator menginput titik koordinat GPS baru kapal serta memperbarui estimasi tiba.
+url: "{{baseUrl}}/shipments/1/tracking"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "status": "IN_TRANSIT",
+      "event_type": "POSITION_UPDATE",
+      "location_name": "Mendekati Selat Singapura",
+      "latitude": 1.25,
+      "longitude": 103.85,
+      "description": "Kapal telah melewati Selat Karimata dan memasuki perairan pandu Selat Singapura. Kecepatan 16 knots.",
+      "event_time": "2026-11-14 11:30:00",
+      "new_eta": "2026-11-16 23:00:00"
+    }
+order: 2000

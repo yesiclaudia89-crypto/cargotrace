@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 3a4d76da-80bb-47e6-8674-fe2edef90dcb
+
+localResources:
+  collections:
+    - ../cargotrace_postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/CargoTrace REST API - UAS Web Programming 2: 6f55b165-5429-4fe4-98f3-a050664bae85

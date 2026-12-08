@@ -1,0 +1,7 @@
+$kind: http-request
+description: Mendapatkan daftar maskapai pelayaran (Samudera, Meratus, Maersk, Garuda Cargo).
+url: "{{baseUrl}}/carriers"
+method: GET
+headers:
+  Accept: application/json
+order: 1000

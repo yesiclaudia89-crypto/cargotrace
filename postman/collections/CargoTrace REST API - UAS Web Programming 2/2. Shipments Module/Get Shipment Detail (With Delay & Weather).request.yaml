@@ -1,0 +1,8 @@
+$kind: http-request
+description: Mengambil detail lengkap kargo termasuk perhitungan deviasi delay deterministik dan cuaca maritim live dari Open-Meteo.
+url: "{{baseUrl}}/shipments/1"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 3000

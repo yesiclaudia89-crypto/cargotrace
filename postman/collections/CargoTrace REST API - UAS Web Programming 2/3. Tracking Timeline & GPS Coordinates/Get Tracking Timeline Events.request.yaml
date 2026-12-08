@@ -1,0 +1,8 @@
+$kind: http-request
+description: Mendapatkan seluruh riwayat peristiwa pelacakan kargo secara kronologis.
+url: "{{baseUrl}}/shipments/1/tracking"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+order: 1000

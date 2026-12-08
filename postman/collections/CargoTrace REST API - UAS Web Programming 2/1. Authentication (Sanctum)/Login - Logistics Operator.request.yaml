@@ -1,0 +1,26 @@
+$kind: http-request
+description: Login sebagai Operator Logistik untuk update tracking event dan pencatatan kendala.
+url: "{{baseUrl}}/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "operator@cargotrace.test",
+      "password": "password"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      var jsonData = pm.response.json();
+      if (jsonData.success && jsonData.data && jsonData.data.access_token) {
+          pm.collectionVariables.set('token', jsonData.data.access_token);
+      }
+      pm.test('Status code is 200 OK', function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 2000

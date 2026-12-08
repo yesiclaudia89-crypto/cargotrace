@@ -1,0 +1,10 @@
+$kind: http-request
+description: Filter daftar kargo yang sedang dalam pelayaran.
+url: "{{baseUrl}}/shipments?status=IN_TRANSIT"
+method: GET
+headers:
+  Accept: application/json
+  Authorization: Bearer {{token}}
+queryParams:
+  status: IN_TRANSIT
+order: 2000

@@ -1,0 +1,7 @@
+$kind: http-request
+description: Mendapatkan daftar pelabuhan internasional dan koordinat GPS bujur/lintangnya.
+url: "{{baseUrl}}/locations"
+method: GET
+headers:
+  Accept: application/json
+order: 2000

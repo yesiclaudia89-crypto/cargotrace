@@ -1,0 +1,5 @@
+$kind: collection
+description: Collection resmi REST API CargoTrace (Global Shipment Visibility & Tracking Platform) untuk pengujian evaluasi UAS Pemrograman Web 2. Dilengkapi otentikasi Sanctum Bearer Token, manajemen kargo, pelacakan GPS Leaflet, deteksi cuaca Open-Meteo, kalkulasi delay, dan log insiden kendala operasional.
+variables:
+  baseUrl: http://127.0.0.1:8000/api
+  token: ""
