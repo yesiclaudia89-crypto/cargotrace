@@ -29,7 +29,7 @@ class ExceptionController extends BaseApiController
         }
 
         $exceptions = $shipment->exceptions()
-            ->with(['logger', 'location'])
+            ->with(['loggedBy', 'resolvedBy'])
             ->latest('logged_at')
             ->get();
 
