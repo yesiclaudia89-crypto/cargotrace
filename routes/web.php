@@ -32,6 +32,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/shipments/create', [ShipmentController::class, 'create'])->name('shipments.create')->middleware('role:admin,operator');
     Route::post('/shipments', [ShipmentController::class, 'store'])->name('shipments.store')->middleware('role:admin,operator');
     Route::get('/shipments/{shipment}', [ShipmentController::class, 'show'])->name('shipments.show');
+    Route::delete('/shipments/{shipment}', [ShipmentController::class, 'destroy'])->name('shipments.destroy')->middleware('role:admin,operator');
     Route::get('/shipments/{shipment}/print', [ShipmentController::class, 'printReceipt'])->name('shipments.print');
 
     // Tracking Event & Kendala Exception (Hanya Admin & Operator)

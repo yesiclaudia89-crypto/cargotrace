@@ -336,4 +336,12 @@ class ShipmentController extends Controller
 
         return redirect()->route('shipments.show', $shipment)->with('success', 'Pembayaran berhasil! Kargo telah berstatus BOOKED.');
     }
+
+    public function destroy(Shipment $shipment): RedirectResponse
+    {
+        $number = $shipment->shipment_number;
+        $shipment->delete();
+
+        return redirect()->route('shipments.index')->with('success', "Pengiriman {$number} berhasil dihapus dari daftar aktif.");
+    }
 }

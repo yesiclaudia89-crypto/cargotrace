@@ -166,6 +166,15 @@
                                             <a href="{{ route('shipments.show', $shipment) }}" class="inline-flex items-center gap-1 px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-semibold text-xs rounded-lg transition border border-blue-200">
                                                 Detail ➔
                                             </a>
+                                            @if (Auth::user()->isAdmin() || Auth::user()->isOperator())
+                                                <form action="{{ route('shipments.destroy', $shipment) }}" method="POST" onsubmit="return confirm('Hapus pengiriman {{ $shipment->shipment_number }}?')">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" title="Hapus Kargo" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs rounded-lg transition border border-rose-200">
+                                                        🗑️
+                                                    </button>
+                                                </form>
+                                            @endif
                                         </div>
                                     </td>
                                 </tr>
